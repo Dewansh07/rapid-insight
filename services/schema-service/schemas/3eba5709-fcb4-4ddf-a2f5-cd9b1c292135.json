@@ -1,0 +1,39 @@
+{
+  "schema_id": "3eba5709-fcb4-4ddf-a2f5-cd9b1c292135",
+  "name": "customer_orders",
+  "original_name": "sample-schema.json",
+  "fields": [
+    {
+      "name": "order_id",
+      "type": "uuid"
+    },
+    {
+      "name": "customer",
+      "type": "string"
+    },
+    {
+      "name": "email",
+      "type": "email"
+    },
+    {
+      "name": "amount",
+      "type": "number"
+    },
+    {
+      "name": "status",
+      "type": "enum",
+      "options": {
+        "values": [
+          "pending",
+          "complete",
+          "failed"
+        ]
+      }
+    },
+    {
+      "name": "created_at",
+      "type": "date"
+    }
+  ],
+  "uploaded_at": "2026-06-19T07:45:54.955Z"
+}

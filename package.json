@@ -1,0 +1,17 @@
+{
+  "name": "rapidinsight-studio",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix services/gateway\" \"npm run dev --prefix services/schema-service\" \"npm run dev --prefix services/datagen-service\" \"npm run dev --prefix services/table-service\" \"npm run dev --prefix services/report-service\" \"npm run dev --prefix services/export-service\"",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  }
+}
