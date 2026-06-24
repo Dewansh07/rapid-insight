@@ -1,0 +1,29 @@
+{
+  "schema_id": "961ffa69-4cc8-4957-aa29-71a3f5907c91",
+  "name": "customers",
+  "original_name": "customers.csv",
+  "source_format": "csv",
+  "fields": [
+    {
+      "name": "full_name",
+      "type": "string"
+    },
+    {
+      "name": "email",
+      "type": "email"
+    },
+    {
+      "name": "age",
+      "type": "number"
+    },
+    {
+      "name": "is_active",
+      "type": "boolean"
+    },
+    {
+      "name": "signup_date",
+      "type": "date"
+    }
+  ],
+  "uploaded_at": "2026-06-24T08:38:46.938Z"
+}

@@ -1,0 +1,29 @@
+{
+  "schema_id": "93f33df8-06b1-4b53-a2d7-b54cf10740f1",
+  "name": "customers",
+  "original_name": "customers.yml",
+  "source_format": "yml",
+  "fields": [
+    {
+      "name": "customer_id",
+      "type": "uuid"
+    },
+    {
+      "name": "full_name",
+      "type": "string"
+    },
+    {
+      "name": "email",
+      "type": "email"
+    },
+    {
+      "name": "age",
+      "type": "number"
+    },
+    {
+      "name": "is_active",
+      "type": "boolean"
+    }
+  ],
+  "uploaded_at": "2026-06-24T08:35:02.553Z"
+}
