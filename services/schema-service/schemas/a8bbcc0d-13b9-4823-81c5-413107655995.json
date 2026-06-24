@@ -1,0 +1,57 @@
+{
+  "schema_id": "a8bbcc0d-13b9-4823-81c5-413107655995",
+  "name": "orders",
+  "original_name": "orders.csv",
+  "source_format": "csv",
+  "fields": [
+    {
+      "name": "order_id",
+      "type": "string"
+    },
+    {
+      "name": "customer_email",
+      "type": "string"
+    },
+    {
+      "name": "customer_name",
+      "type": "string"
+    },
+    {
+      "name": "product_name",
+      "type": "string"
+    },
+    {
+      "name": "category",
+      "type": "string"
+    },
+    {
+      "name": "quantity",
+      "type": "string"
+    },
+    {
+      "name": "unit_price",
+      "type": "string"
+    },
+    {
+      "name": "total_amount",
+      "type": "string"
+    },
+    {
+      "name": "order_date",
+      "type": "string"
+    },
+    {
+      "name": "is_paid",
+      "type": "string"
+    },
+    {
+      "name": "shipping_address",
+      "type": "string"
+    },
+    {
+      "name": "payment_status",
+      "type": "string"
+    }
+  ],
+  "uploaded_at": "2026-06-24T10:42:01.442Z"
+}

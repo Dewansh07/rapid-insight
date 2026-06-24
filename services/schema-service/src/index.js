@@ -5,9 +5,16 @@ const path = require('path');
 const crypto = require('crypto');
 const yaml = require('js-yaml');
 const Papa = require('papaparse');
+const cors = require('cors');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
+
+app.use(cors({
+  origin: ['http://localhost:3090', 'http://localhost:3000'],
+  methods: ['GET', 'POST', 'DELETE'],
+  allowedHeaders: ['Content-Type', 'Authorization']
+}));
 
 app.use(express.json());
 
@@ -24,16 +31,16 @@ const upload = multer({
   }
 });
 
-  const allowedTypes = [
-    'string',
-    'number',
-    'boolean',
-    'date',
-    'email',
-    'uuid',
-    'enum',
-    'address'
-  ];
+const allowedTypes = [
+  'string',
+  'number',
+  'boolean',
+  'date',
+  'email',
+  'uuid',
+  'enum',
+  'address'
+];
 
 function normalizeFileName(fileName) {
   return fileName
@@ -246,36 +253,36 @@ app.post('/upload', upload.single('schema'), (req, res) => {
 
     parsedSchema.fields = normalizeFields(parsedSchema.fields);
 
-validateSchema(parsedSchema);
+    validateSchema(parsedSchema);
 
     const schemaId = crypto.randomUUID();
 
-   const sourceFormat = getFileExtension(req.file.originalname).replace('.', '');
+    const sourceFormat = getFileExtension(req.file.originalname).replace('.', '');
 
-  const normalizedSchema = {
-    schema_id: schemaId,
-    name: normalizeFileName(parsedSchema.name || req.file.originalname),
-    original_name: req.file.originalname,
-    source_format: sourceFormat,
-    fields: parsedSchema.fields,
-    uploaded_at: new Date().toISOString()
-  };
+    const normalizedSchema = {
+      schema_id: schemaId,
+      name: normalizeFileName(parsedSchema.name || req.file.originalname),
+      original_name: req.file.originalname,
+      source_format: sourceFormat,
+      fields: parsedSchema.fields,
+      uploaded_at: new Date().toISOString()
+    };
 
     const filePath = path.join(schemaDir, `${schemaId}.json`);
 
     fs.writeFileSync(filePath, JSON.stringify(normalizedSchema, null, 2));
 
     res.status(201).json({
-    message: 'Schema uploaded successfully',
-    schema_id: schemaId,
-    name: normalizedSchema.name,
-    original_name: normalizedSchema.original_name,
-    source_format: normalizedSchema.source_format,
-    field_count: normalizedSchema.fields.length,
-    fields: normalizedSchema.fields,
-    uploaded_at: normalizedSchema.uploaded_at,
-    schema: normalizedSchema
-  });
+      message: 'Schema uploaded successfully',
+      schema_id: schemaId,
+      name: normalizedSchema.name,
+      original_name: normalizedSchema.original_name,
+      source_format: normalizedSchema.source_format,
+      field_count: normalizedSchema.fields.length,
+      fields: normalizedSchema.fields,
+      uploaded_at: normalizedSchema.uploaded_at,
+      schema: normalizedSchema
+    });
   } catch (error) {
     res.status(400).json({
       error: error.message
@@ -298,7 +305,7 @@ app.get('/list', (req, res) => {
           const content = fs.readFileSync(path.join(schemaDir, file), 'utf-8');
           const schema = JSON.parse(content);
 
-         return {
+          return {
             schema_id: schema.schema_id || file.replace('.json', ''),
             name: schema.name || schema.original_name || 'unknown_schema',
             original_name: schema.original_name || null,
@@ -344,17 +351,17 @@ app.get('/:id', (req, res) => {
   }
 });
 
-  app.use((error, req, res, next) => {
-    if (error instanceof multer.MulterError) {
-      return res.status(400).json({
-        error: error.message
-      });
-    }
-
-    res.status(500).json({
-      error: error.message || 'Internal server error'
+app.use((error, req, res, next) => {
+  if (error instanceof multer.MulterError) {
+    return res.status(400).json({
+      error: error.message
     });
+  }
+
+  res.status(500).json({
+    error: error.message || 'Internal server error'
   });
+});
 
 app.listen(PORT, () => {
   console.log(`schema-service running on port ${PORT}`);

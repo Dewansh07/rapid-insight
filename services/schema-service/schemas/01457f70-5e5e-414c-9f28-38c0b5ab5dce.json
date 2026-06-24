@@ -1,0 +1,70 @@
+{
+  "schema_id": "01457f70-5e5e-414c-9f28-38c0b5ab5dce",
+  "name": "employees",
+  "original_name": "employees.yaml",
+  "source_format": "yaml",
+  "fields": [
+    {
+      "name": "employee_id",
+      "type": "uuid"
+    },
+    {
+      "name": "full_name",
+      "type": "string"
+    },
+    {
+      "name": "work_email",
+      "type": "email"
+    },
+    {
+      "name": "department",
+      "type": "enum",
+      "options": {
+        "values": [
+          "engineering",
+          "sales",
+          "marketing",
+          "finance",
+          "human_resources"
+        ]
+      }
+    },
+    {
+      "name": "designation",
+      "type": "string"
+    },
+    {
+      "name": "salary",
+      "type": "number",
+      "options": {
+        "min": 25000,
+        "max": 250000
+      }
+    },
+    {
+      "name": "joining_date",
+      "type": "date"
+    },
+    {
+      "name": "is_active",
+      "type": "boolean"
+    },
+    {
+      "name": "office_address",
+      "type": "address"
+    },
+    {
+      "name": "employment_type",
+      "type": "enum",
+      "options": {
+        "values": [
+          "full_time",
+          "part_time",
+          "contract",
+          "intern"
+        ]
+      }
+    }
+  ],
+  "uploaded_at": "2026-06-24T10:12:43.716Z"
+}
